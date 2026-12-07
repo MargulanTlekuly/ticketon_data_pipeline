@@ -1,0 +1,20 @@
+[2026-12-07T11:11:37.352+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-07T11:11:37.363+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ticketon_data_pipeline.load_events_to_sqlite scheduled__2026-12-06T00:00:00+00:00 [queued]>
+[2026-12-07T11:11:37.373+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ticketon_data_pipeline.load_events_to_sqlite scheduled__2026-12-06T00:00:00+00:00 [queued]>
+[2026-12-07T11:11:37.375+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 3
+[2026-12-07T11:11:37.402+0000] {taskinstance.py:2888} INFO - Executing <Task(PythonOperator): load_events_to_sqlite> on 2026-12-06 00:00:00+00:00
+[2026-12-07T11:11:37.412+0000] {standard_task_runner.py:72} INFO - Started process 2428 to run task
+[2026-12-07T11:11:37.416+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'ticketon_data_pipeline', 'load_events_to_sqlite', 'scheduled__2026-12-06T00:00:00+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmpht1h_2tz']
+[2026-12-07T11:11:37.421+0000] {standard_task_runner.py:105} INFO - Job 7: Subtask load_events_to_sqlite
+[2026-12-07T11:11:37.475+0000] {task_command.py:467} INFO - Running <TaskInstance: ticketon_data_pipeline.load_events_to_sqlite scheduled__2026-12-06T00:00:00+00:00 [running]> on host d078a6b8ee55
+[2026-12-07T11:11:37.555+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='bekarys_maksat_margulan' AIRFLOW_CTX_DAG_ID='ticketon_data_pipeline' AIRFLOW_CTX_TASK_ID='load_events_to_sqlite' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-06T00:00:00+00:00'
+[2026-12-07T11:11:37.558+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-12-07T11:11:37.576+0000] {loader.py:36} INFO - Starting data loading process into SQLite3...
+[2026-12-07T11:11:37.608+0000] {loader.py:26} INFO - Database table schema 'events' verified/created successfully.
+[2026-12-07T11:11:37.802+0000] {loader.py:62} INFO - Successfully loaded 723 records into SQLite database: data/output.db
+[2026-12-07T11:11:37.804+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-07T11:11:37.809+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-07T11:11:37.810+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=ticketon_data_pipeline, task_id=load_events_to_sqlite, run_id=scheduled__2026-12-06T00:00:00+00:00, execution_date=20261206T000000, start_date=20261207T111137, end_date=20261207T111137
+[2026-12-07T11:11:37.874+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-07T11:11:37.893+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-07T11:11:37.895+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

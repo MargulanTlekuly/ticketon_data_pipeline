@@ -1,0 +1,507 @@
+[2026-12-07T10:24:11.824+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-07T10:24:11.843+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [queued]>
+[2026-12-07T10:24:11.854+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [queued]>
+[2026-12-07T10:24:11.856+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 3
+[2026-12-07T10:24:11.887+0000] {taskinstance.py:2888} INFO - Executing <Task(PythonOperator): scrape_ticketon_events> on 2026-12-06 00:00:00+00:00
+[2026-12-07T10:24:11.905+0000] {standard_task_runner.py:72} INFO - Started process 169 to run task
+[2026-12-07T10:24:11.914+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'ticketon_data_pipeline', 'scrape_ticketon_events', 'scheduled__2026-12-06T00:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmp92i0lq46']
+[2026-12-07T10:24:11.922+0000] {standard_task_runner.py:105} INFO - Job 3: Subtask scrape_ticketon_events
+[2026-12-07T10:24:12.026+0000] {task_command.py:467} INFO - Running <TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [running]> on host 753e2e473a21
+[2026-12-07T10:24:12.156+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='bekarys_maksat_margulan' AIRFLOW_CTX_DAG_ID='ticketon_data_pipeline' AIRFLOW_CTX_TASK_ID='scrape_ticketon_events' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-06T00:00:00+00:00'
+[2026-12-07T10:24:12.160+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-12-07T10:24:12.217+0000] {scraper.py:12} INFO - Starting data extraction from Ticketon.kz...
+[2026-12-07T10:24:12.243+0000] {taskinstance.py:3310} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/src/scraper.py", line 54, in scrape_ticketon
+    with sync_playwright() as p:
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/sync_api/_context_manager.py", line 90, in __enter__
+    self._playwright = SyncPlaywright(self._client._playwright.result())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/_impl/out_of_process.py", line 87, in _run
+    return next(iter(done)).result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Connection closed while reading from the driver
+[2026-12-07T10:24:12.266+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=ticketon_data_pipeline, task_id=scrape_ticketon_events, run_id=scheduled__2026-12-06T00:00:00+00:00, execution_date=20261206T000000, start_date=20261207T102411, end_date=20261207T102412
+[2026-12-07T10:24:12.302+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-07T10:24:12.304+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 3 for task scrape_ticketon_events (Connection closed while reading from the driver; 169)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 115, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3004, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3158, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3182, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/src/scraper.py", line 54, in scrape_ticketon
+    with sync_playwright() as p:
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/sync_api/_context_manager.py", line 90, in __enter__
+    self._playwright = SyncPlaywright(self._client._playwright.result())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/_impl/out_of_process.py", line 87, in _run
+    return next(iter(done)).result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Connection closed while reading from the driver
+[2026-12-07T10:24:12.373+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-12-07T10:24:12.404+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-07T10:24:12.407+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-12-07T10:37:30.353+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-07T10:37:30.370+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [queued]>
+[2026-12-07T10:37:30.380+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [queued]>
+[2026-12-07T10:37:30.382+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 3
+[2026-12-07T10:37:30.412+0000] {taskinstance.py:2888} INFO - Executing <Task(PythonOperator): scrape_ticketon_events> on 2026-12-06 00:00:00+00:00
+[2026-12-07T10:37:30.426+0000] {standard_task_runner.py:72} INFO - Started process 165 to run task
+[2026-12-07T10:37:30.435+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'ticketon_data_pipeline', 'scrape_ticketon_events', 'scheduled__2026-12-06T00:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmpey21n8ze']
+[2026-12-07T10:37:30.442+0000] {standard_task_runner.py:105} INFO - Job 3: Subtask scrape_ticketon_events
+[2026-12-07T10:37:30.547+0000] {task_command.py:467} INFO - Running <TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [running]> on host 6d7b5c8ccb0d
+[2026-12-07T10:37:30.677+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='bekarys_maksat_margulan' AIRFLOW_CTX_DAG_ID='ticketon_data_pipeline' AIRFLOW_CTX_TASK_ID='scrape_ticketon_events' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-06T00:00:00+00:00'
+[2026-12-07T10:37:30.681+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-12-07T10:37:30.738+0000] {scraper.py:12} INFO - Starting data extraction from Ticketon.kz...
+[2026-12-07T10:37:30.765+0000] {taskinstance.py:3310} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/src/scraper.py", line 54, in scrape_ticketon
+    with sync_playwright() as p:
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/sync_api/_context_manager.py", line 90, in __enter__
+    self._playwright = SyncPlaywright(self._client._playwright.result())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/_impl/out_of_process.py", line 87, in _run
+    return next(iter(done)).result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Connection closed while reading from the driver
+[2026-12-07T10:37:30.788+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=ticketon_data_pipeline, task_id=scrape_ticketon_events, run_id=scheduled__2026-12-06T00:00:00+00:00, execution_date=20261206T000000, start_date=20261207T103730, end_date=20261207T103730
+[2026-12-07T10:37:30.820+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-07T10:37:30.822+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 3 for task scrape_ticketon_events (Connection closed while reading from the driver; 165)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 115, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3004, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3158, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3182, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/src/scraper.py", line 54, in scrape_ticketon
+    with sync_playwright() as p:
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/sync_api/_context_manager.py", line 90, in __enter__
+    self._playwright = SyncPlaywright(self._client._playwright.result())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/_impl/out_of_process.py", line 87, in _run
+    return next(iter(done)).result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Connection closed while reading from the driver
+[2026-12-07T10:37:30.894+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-12-07T10:37:30.926+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-07T10:37:30.929+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-12-07T10:50:28.835+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-07T10:50:28.851+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [queued]>
+[2026-12-07T10:50:28.861+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [queued]>
+[2026-12-07T10:50:28.863+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 3
+[2026-12-07T10:50:28.893+0000] {taskinstance.py:2888} INFO - Executing <Task(PythonOperator): scrape_ticketon_events> on 2026-12-06 00:00:00+00:00
+[2026-12-07T10:50:28.908+0000] {standard_task_runner.py:72} INFO - Started process 168 to run task
+[2026-12-07T10:50:28.916+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'ticketon_data_pipeline', 'scrape_ticketon_events', 'scheduled__2026-12-06T00:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmp036d4hl4']
+[2026-12-07T10:50:28.924+0000] {standard_task_runner.py:105} INFO - Job 3: Subtask scrape_ticketon_events
+[2026-12-07T10:50:29.023+0000] {task_command.py:467} INFO - Running <TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [running]> on host 8e29eebd20f0
+[2026-12-07T10:50:29.151+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='bekarys_maksat_margulan' AIRFLOW_CTX_DAG_ID='ticketon_data_pipeline' AIRFLOW_CTX_TASK_ID='scrape_ticketon_events' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-06T00:00:00+00:00'
+[2026-12-07T10:50:29.155+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-12-07T10:50:29.222+0000] {scraper.py:12} INFO - Starting data extraction from Ticketon.kz...
+[2026-12-07T10:50:29.246+0000] {taskinstance.py:3310} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/src/scraper.py", line 54, in scrape_ticketon
+    with sync_playwright() as p:
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/sync_api/_context_manager.py", line 90, in __enter__
+    self._playwright = SyncPlaywright(self._client._playwright.result())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/_impl/out_of_process.py", line 87, in _run
+    return next(iter(done)).result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Connection closed while reading from the driver
+[2026-12-07T10:50:29.268+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=ticketon_data_pipeline, task_id=scrape_ticketon_events, run_id=scheduled__2026-12-06T00:00:00+00:00, execution_date=20261206T000000, start_date=20261207T105028, end_date=20261207T105029
+[2026-12-07T10:50:29.302+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-07T10:50:29.304+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 3 for task scrape_ticketon_events (Connection closed while reading from the driver; 168)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 115, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3004, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3158, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3182, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/src/scraper.py", line 54, in scrape_ticketon
+    with sync_playwright() as p:
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/sync_api/_context_manager.py", line 90, in __enter__
+    self._playwright = SyncPlaywright(self._client._playwright.result())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/_impl/out_of_process.py", line 87, in _run
+    return next(iter(done)).result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Connection closed while reading from the driver
+[2026-12-07T10:50:29.374+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-12-07T10:50:29.403+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-07T10:50:29.406+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-12-07T10:56:41.157+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-07T10:56:41.169+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [queued]>
+[2026-12-07T10:56:41.177+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [queued]>
+[2026-12-07T10:56:41.179+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 3
+[2026-12-07T10:56:41.209+0000] {taskinstance.py:2888} INFO - Executing <Task(PythonOperator): scrape_ticketon_events> on 2026-12-06 00:00:00+00:00
+[2026-12-07T10:56:41.221+0000] {standard_task_runner.py:72} INFO - Started process 167 to run task
+[2026-12-07T10:56:41.227+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'ticketon_data_pipeline', 'scrape_ticketon_events', 'scheduled__2026-12-06T00:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmpf83km__q']
+[2026-12-07T10:56:41.232+0000] {standard_task_runner.py:105} INFO - Job 3: Subtask scrape_ticketon_events
+[2026-12-07T10:56:41.309+0000] {task_command.py:467} INFO - Running <TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [running]> on host b8d2fa84421c
+[2026-12-07T10:56:41.414+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='bekarys_maksat_margulan' AIRFLOW_CTX_DAG_ID='ticketon_data_pipeline' AIRFLOW_CTX_TASK_ID='scrape_ticketon_events' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-06T00:00:00+00:00'
+[2026-12-07T10:56:41.417+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-12-07T10:56:41.464+0000] {scraper.py:12} INFO - Starting data extraction from Ticketon.kz...
+[2026-12-07T10:56:41.482+0000] {taskinstance.py:3310} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/src/scraper.py", line 54, in scrape_ticketon
+    with sync_playwright() as p:
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/sync_api/_context_manager.py", line 90, in __enter__
+    self._playwright = SyncPlaywright(self._client._playwright.result())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/_impl/out_of_process.py", line 87, in _run
+    return next(iter(done)).result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Connection closed while reading from the driver
+[2026-12-07T10:56:41.501+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=ticketon_data_pipeline, task_id=scrape_ticketon_events, run_id=scheduled__2026-12-06T00:00:00+00:00, execution_date=20261206T000000, start_date=20261207T105641, end_date=20261207T105641
+[2026-12-07T10:56:41.530+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-07T10:56:41.532+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 3 for task scrape_ticketon_events (Connection closed while reading from the driver; 167)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 115, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3004, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3158, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3182, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/src/scraper.py", line 54, in scrape_ticketon
+    with sync_playwright() as p:
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/sync_api/_context_manager.py", line 90, in __enter__
+    self._playwright = SyncPlaywright(self._client._playwright.result())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/playwright/_impl/out_of_process.py", line 87, in _run
+    return next(iter(done)).result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Connection closed while reading from the driver
+[2026-12-07T10:56:41.565+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-12-07T10:56:41.586+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-07T10:56:41.589+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-12-07T11:05:50.539+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-07T11:05:50.552+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [queued]>
+[2026-12-07T11:05:50.560+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [queued]>
+[2026-12-07T11:05:50.562+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 3
+[2026-12-07T11:05:50.591+0000] {taskinstance.py:2888} INFO - Executing <Task(PythonOperator): scrape_ticketon_events> on 2026-12-06 00:00:00+00:00
+[2026-12-07T11:05:50.604+0000] {standard_task_runner.py:72} INFO - Started process 2069 to run task
+[2026-12-07T11:05:50.613+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'ticketon_data_pipeline', 'scrape_ticketon_events', 'scheduled__2026-12-06T00:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmpeybau8g7']
+[2026-12-07T11:05:50.619+0000] {standard_task_runner.py:105} INFO - Job 3: Subtask scrape_ticketon_events
+[2026-12-07T11:05:50.695+0000] {task_command.py:467} INFO - Running <TaskInstance: ticketon_data_pipeline.scrape_ticketon_events scheduled__2026-12-06T00:00:00+00:00 [running]> on host d078a6b8ee55
+[2026-12-07T11:05:50.801+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='bekarys_maksat_margulan' AIRFLOW_CTX_DAG_ID='ticketon_data_pipeline' AIRFLOW_CTX_TASK_ID='scrape_ticketon_events' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-06T00:00:00+00:00'
+[2026-12-07T11:05:50.806+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-12-07T11:05:50.851+0000] {scraper.py:12} INFO - Starting data extraction from Ticketon.kz...
+[2026-12-07T11:05:51.719+0000] {scraper.py:62} INFO - Scraping: Kazakhstan - Concerts (https://ticketon.kz/concerts)
+[2026-12-07T11:05:57.723+0000] {scraper.py:62} INFO - Scraping: Kazakhstan - Concerts (https://ticketon.kz/concerts?page=2)
+[2026-12-07T11:06:02.819+0000] {scraper.py:62} INFO - Scraping: Kazakhstan - Concerts (https://ticketon.kz/concerts?page=3)
+[2026-12-07T11:06:08.003+0000] {scraper.py:62} INFO - Scraping: Kazakhstan - Concerts (https://ticketon.kz/concerts?page=4)
+[2026-12-07T11:06:12.491+0000] {scraper.py:62} INFO - Scraping: Almaty - Featured (https://ticketon.kz/almaty)
+[2026-12-07T11:06:17.323+0000] {scraper.py:62} INFO - Scraping: Almaty - Concerts (https://ticketon.kz/almaty/concerts)
+[2026-12-07T11:06:21.507+0000] {scraper.py:62} INFO - Scraping: Almaty - Concerts (https://ticketon.kz/almaty/concerts?page=2)
+[2026-12-07T11:06:25.892+0000] {scraper.py:62} INFO - Scraping: Almaty - Concerts (https://ticketon.kz/almaty/concerts?page=3)
+[2026-12-07T11:06:30.795+0000] {scraper.py:62} INFO - Scraping: Almaty - Theatre (https://ticketon.kz/almaty/theatres)
+[2026-12-07T11:06:35.192+0000] {scraper.py:62} INFO - Scraping: Almaty - Theatre (https://ticketon.kz/almaty/theatres?page=2)
+[2026-12-07T11:06:40.703+0000] {scraper.py:62} INFO - Scraping: Almaty - Theatre (https://ticketon.kz/almaty/theatres?page=3)
+[2026-12-07T11:06:46.226+0000] {scraper.py:62} INFO - Scraping: Almaty - Sports (https://ticketon.kz/almaty/sports)
+[2026-12-07T11:06:50.357+0000] {scraper.py:62} INFO - Scraping: Almaty - Cinema (https://ticketon.kz/almaty/cinema)
+[2026-12-07T11:06:55.591+0000] {scraper.py:62} INFO - Scraping: Almaty - Children (https://ticketon.kz/almaty/children)
+[2026-12-07T11:06:59.960+0000] {scraper.py:62} INFO - Scraping: Almaty - Tours (https://ticketon.kz/almaty/tours)
+[2026-12-07T11:07:04.061+0000] {scraper.py:62} INFO - Scraping: Astana - Featured (https://ticketon.kz/astana)
+[2026-12-07T11:07:08.812+0000] {scraper.py:62} INFO - Scraping: Astana - Concerts (https://ticketon.kz/astana/concerts)
+[2026-12-07T11:07:13.232+0000] {scraper.py:62} INFO - Scraping: Astana - Concerts (https://ticketon.kz/astana/concerts?page=2)
+[2026-12-07T11:07:17.594+0000] {scraper.py:62} INFO - Scraping: Astana - Theatre (https://ticketon.kz/astana/theatres)
+[2026-12-07T11:07:22.775+0000] {scraper.py:62} INFO - Scraping: Astana - Theatre (https://ticketon.kz/astana/theatres?page=2)
+[2026-12-07T11:07:27.037+0000] {scraper.py:62} INFO - Scraping: Astana - Sports (https://ticketon.kz/astana/sports)
+[2026-12-07T11:07:31.032+0000] {scraper.py:62} INFO - Scraping: Astana - Cinema (https://ticketon.kz/astana/cinema)
+[2026-12-07T11:07:35.252+0000] {scraper.py:62} INFO - Scraping: Astana - Children (https://ticketon.kz/astana/children)
+[2026-12-07T11:07:39.446+0000] {scraper.py:62} INFO - Scraping: Shymkent - Featured (https://ticketon.kz/shymkent)
+[2026-12-07T11:07:43.885+0000] {scraper.py:62} INFO - Scraping: Shymkent - Cinema (https://ticketon.kz/shymkent/cinema)
+[2026-12-07T11:07:48.107+0000] {scraper.py:62} INFO - Scraping: Shymkent - Concerts (https://ticketon.kz/shymkent/concerts)
+[2026-12-07T11:07:52.395+0000] {scraper.py:62} INFO - Scraping: Shymkent - Theatre (https://ticketon.kz/shymkent/theatres)
+[2026-12-07T11:07:57.225+0000] {scraper.py:62} INFO - Scraping: Karaganda - Featured (https://ticketon.kz/karaganda)
+[2026-12-07T11:08:02.468+0000] {scraper.py:62} INFO - Scraping: Karaganda - Concerts (https://ticketon.kz/karaganda/concerts)
+[2026-12-07T11:08:06.669+0000] {scraper.py:62} INFO - Scraping: Karaganda - Theatre (https://ticketon.kz/karaganda/theatres)
+[2026-12-07T11:08:10.892+0000] {scraper.py:62} INFO - Scraping: Aktobe - Featured (https://ticketon.kz/aktobe)
+[2026-12-07T11:08:15.455+0000] {scraper.py:62} INFO - Scraping: Atyrau - Featured (https://ticketon.kz/atyrau)
+[2026-12-07T11:08:19.844+0000] {scraper.py:62} INFO - Scraping: Pavlodar - Featured (https://ticketon.kz/pavlodar)
+[2026-12-07T11:08:24.189+0000] {scraper.py:62} INFO - Scraping: Aktau - Featured (https://ticketon.kz/aktau)
+[2026-12-07T11:08:29.135+0000] {scraper.py:62} INFO - Scraping: Oskemen - Featured (https://ticketon.kz/oskemen)
+[2026-12-07T11:08:34.282+0000] {scraper.py:109} INFO - Scraping completed successfully. Total raw records collected: 1283
+[2026-12-07T11:08:34.283+0000] {scraper.py:110} INFO - Data saved to: data/raw_data.csv
+[2026-12-07T11:08:34.285+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-07T11:08:34.293+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-07T11:08:34.295+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=ticketon_data_pipeline, task_id=scrape_ticketon_events, run_id=scheduled__2026-12-06T00:00:00+00:00, execution_date=20261206T000000, start_date=20261207T110550, end_date=20261207T110834
+[2026-12-07T11:08:34.397+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-07T11:08:34.419+0000] {taskinstance.py:3900} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-07T11:08:34.437+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
