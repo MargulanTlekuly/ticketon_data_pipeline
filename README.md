@@ -71,6 +71,6 @@ docker compose up
 ## Expected Output
 After running the pipeline, the following files are created in the `data/` folder:
 1. `raw_data.csv` - raw data collected directly from the website (1,283 records).
-2. `cleaned_data.csv` - cleaned dataset with no duplicates and formatted columns (723 records, which exceeds the minimum 200 records requirement).
-3. `output.db` - SQLite3 database file with the `events` table containing all 723 cleaned records.
+2. `cleaned_data.csv` - cleaned dataset with no duplicates and formatted columns (720+ records, which exceeds the minimum 200 records requirement).
+3. `output.db` - SQLite3 database file with the `events` table containing all cleaned records.
 4. `charts/` - summary bar charts (`events_by_city.png` and `events_by_category.png`).
