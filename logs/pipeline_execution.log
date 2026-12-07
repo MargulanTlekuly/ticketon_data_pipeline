@@ -1,53 +1,53 @@
-2026-12-07 15:04:50,390 - INFO - === STARTING TICKETON ETL PIPELINE (DAG: ticketon_data_pipeline) ===
-2026-12-07 15:04:50,390 - INFO - --- Task 1: scrape_ticketon_events ---
-2026-12-07 15:04:50,390 - INFO - Starting data extraction from Ticketon.kz...
-2026-12-07 15:04:51,274 - INFO - Scraping: Kazakhstan - Concerts (https://ticketon.kz/concerts)
-2026-12-07 15:04:58,499 - INFO - Scraping: Kazakhstan - Concerts (https://ticketon.kz/concerts?page=2)
-2026-12-07 15:05:03,109 - INFO - Scraping: Kazakhstan - Concerts (https://ticketon.kz/concerts?page=3)
-2026-12-07 15:05:07,640 - INFO - Scraping: Kazakhstan - Concerts (https://ticketon.kz/concerts?page=4)
-2026-12-07 15:05:12,224 - INFO - Scraping: Almaty - Featured (https://ticketon.kz/almaty)
-2026-12-07 15:05:16,875 - INFO - Scraping: Almaty - Concerts (https://ticketon.kz/almaty/concerts)
-2026-12-07 15:05:21,266 - INFO - Scraping: Almaty - Concerts (https://ticketon.kz/almaty/concerts?page=2)
-2026-12-07 15:05:25,773 - INFO - Scraping: Almaty - Concerts (https://ticketon.kz/almaty/concerts?page=3)
-2026-12-07 15:05:30,385 - INFO - Scraping: Almaty - Theatre (https://ticketon.kz/almaty/theatres)
-2026-12-07 15:05:35,045 - INFO - Scraping: Almaty - Theatre (https://ticketon.kz/almaty/theatres?page=2)
-2026-12-07 15:05:40,206 - INFO - Scraping: Almaty - Theatre (https://ticketon.kz/almaty/theatres?page=3)
-2026-12-07 15:05:44,969 - INFO - Scraping: Almaty - Sports (https://ticketon.kz/almaty/sports)
-2026-12-07 15:05:49,545 - INFO - Scraping: Almaty - Cinema (https://ticketon.kz/almaty/cinema)
-2026-12-07 15:05:54,223 - INFO - Scraping: Almaty - Children (https://ticketon.kz/almaty/children)
-2026-12-07 15:05:58,878 - INFO - Scraping: Almaty - Tours (https://ticketon.kz/almaty/tours)
-2026-12-07 15:06:03,835 - INFO - Scraping: Astana - Featured (https://ticketon.kz/astana)
-2026-12-07 15:06:08,894 - INFO - Scraping: Astana - Concerts (https://ticketon.kz/astana/concerts)
-2026-12-07 15:06:13,465 - INFO - Scraping: Astana - Concerts (https://ticketon.kz/astana/concerts?page=2)
-2026-12-07 15:06:18,108 - INFO - Scraping: Astana - Theatre (https://ticketon.kz/astana/theatres)
-2026-12-07 15:06:22,738 - INFO - Scraping: Astana - Theatre (https://ticketon.kz/astana/theatres?page=2)
-2026-12-07 15:06:27,677 - INFO - Scraping: Astana - Sports (https://ticketon.kz/astana/sports)
-2026-12-07 15:06:32,033 - INFO - Scraping: Astana - Cinema (https://ticketon.kz/astana/cinema)
-2026-12-07 15:06:36,588 - INFO - Scraping: Astana - Children (https://ticketon.kz/astana/children)
-2026-12-07 15:06:41,217 - INFO - Scraping: Shymkent - Featured (https://ticketon.kz/shymkent)
-2026-12-07 15:06:45,998 - INFO - Scraping: Shymkent - Cinema (https://ticketon.kz/shymkent/cinema)
-2026-12-07 15:06:50,645 - INFO - Scraping: Shymkent - Concerts (https://ticketon.kz/shymkent/concerts)
-2026-12-07 15:06:55,231 - INFO - Scraping: Shymkent - Theatre (https://ticketon.kz/shymkent/theatres)
-2026-12-07 15:06:59,768 - INFO - Scraping: Karaganda - Featured (https://ticketon.kz/karaganda)
-2026-12-07 15:07:04,403 - INFO - Scraping: Karaganda - Concerts (https://ticketon.kz/karaganda/concerts)
-2026-12-07 15:07:08,908 - INFO - Scraping: Karaganda - Theatre (https://ticketon.kz/karaganda/theatres)
-2026-12-07 15:07:13,484 - INFO - Scraping: Aktobe - Featured (https://ticketon.kz/aktobe)
-2026-12-07 15:07:18,037 - INFO - Scraping: Atyrau - Featured (https://ticketon.kz/atyrau)
-2026-12-07 15:07:22,684 - INFO - Scraping: Pavlodar - Featured (https://ticketon.kz/pavlodar)
-2026-12-07 15:07:27,594 - INFO - Scraping: Aktau - Featured (https://ticketon.kz/aktau)
-2026-12-07 15:07:32,231 - INFO - Scraping: Oskemen - Featured (https://ticketon.kz/oskemen)
-2026-12-07 15:07:37,192 - INFO - Scraping completed successfully. Total raw records collected: 1283
-2026-12-07 15:07:37,192 - INFO - Data saved to: data/raw_data.csv
-2026-12-07 15:07:37,193 - INFO - --- Task 2: clean_and_preprocess_events ---
-2026-12-07 15:07:37,193 - INFO - Starting data cleaning and preprocessing...
-2026-12-07 15:07:37,202 - INFO - Loaded 1283 raw records.
-2026-12-07 15:07:37,277 - INFO - Removed 567 duplicate or invalid records.
-2026-12-07 15:07:37,277 - INFO - Cleaning completed successfully. Final dataset size: 716 records.
-2026-12-07 15:07:37,278 - INFO - Cleaned data saved to: data/cleaned_data.csv
-2026-12-07 15:07:37,278 - INFO - --- Task 3: load_events_to_sqlite ---
-2026-12-07 15:07:37,279 - INFO - Starting data loading process into SQLite3...
-2026-12-07 15:07:37,288 - INFO - Database table schema 'events' verified/created successfully.
-2026-12-07 15:07:37,338 - INFO - Successfully loaded 716 records into SQLite database: data/output.db
-2026-12-07 15:07:37,339 - INFO - Generating summary charts for the project report...
-2026-12-07 15:07:39,389 - INFO - Charts saved successfully in data/charts/ directory.
-2026-12-07 15:07:39,390 - INFO - === PIPELINE EXECUTION COMPLETED SUCCESSFULLY ===
+2026-12-07 17:01:34,611 - INFO - === STARTING TICKETON ETL PIPELINE (DAG: ticketon_data_pipeline) ===
+2026-12-07 17:01:34,611 - INFO - --- Task 1: scrape_ticketon_events ---
+2026-12-07 17:01:34,611 - INFO - Starting data extraction from Ticketon.kz...
+2026-12-07 17:01:39,160 - INFO - Scraping: Kazakhstan - Concerts (https://ticketon.kz/concerts)
+2026-12-07 17:01:44,870 - INFO - Scraping: Kazakhstan - Concerts (https://ticketon.kz/concerts?page=2)
+2026-12-07 17:01:49,396 - INFO - Scraping: Kazakhstan - Concerts (https://ticketon.kz/concerts?page=3)
+2026-12-07 17:01:54,014 - INFO - Scraping: Kazakhstan - Concerts (https://ticketon.kz/concerts?page=4)
+2026-12-07 17:01:58,524 - INFO - Scraping: Almaty - Featured (https://ticketon.kz/almaty)
+2026-12-07 17:02:03,330 - INFO - Scraping: Almaty - Concerts (https://ticketon.kz/almaty/concerts)
+2026-12-07 17:02:07,738 - INFO - Scraping: Almaty - Concerts (https://ticketon.kz/almaty/concerts?page=2)
+2026-12-07 17:02:12,147 - INFO - Scraping: Almaty - Concerts (https://ticketon.kz/almaty/concerts?page=3)
+2026-12-07 17:02:16,470 - INFO - Scraping: Almaty - Theatre (https://ticketon.kz/almaty/theatres)
+2026-12-07 17:02:20,896 - INFO - Scraping: Almaty - Theatre (https://ticketon.kz/almaty/theatres?page=2)
+2026-12-07 17:02:25,370 - INFO - Scraping: Almaty - Theatre (https://ticketon.kz/almaty/theatres?page=3)
+2026-12-07 17:02:29,790 - INFO - Scraping: Almaty - Sports (https://ticketon.kz/almaty/sports)
+2026-12-07 17:02:33,954 - INFO - Scraping: Almaty - Cinema (https://ticketon.kz/almaty/cinema)
+2026-12-07 17:02:38,415 - INFO - Scraping: Almaty - Children (https://ticketon.kz/almaty/children)
+2026-12-07 17:02:42,910 - INFO - Scraping: Almaty - Tours (https://ticketon.kz/almaty/tours)
+2026-12-07 17:02:47,749 - INFO - Scraping: Astana - Featured (https://ticketon.kz/astana)
+2026-12-07 17:02:52,427 - INFO - Scraping: Astana - Concerts (https://ticketon.kz/astana/concerts)
+2026-12-07 17:02:56,790 - INFO - Scraping: Astana - Concerts (https://ticketon.kz/astana/concerts?page=2)
+2026-12-07 17:03:01,376 - INFO - Scraping: Astana - Theatre (https://ticketon.kz/astana/theatres)
+2026-12-07 17:03:05,787 - INFO - Scraping: Astana - Theatre (https://ticketon.kz/astana/theatres?page=2)
+2026-12-07 17:03:10,164 - INFO - Scraping: Astana - Sports (https://ticketon.kz/astana/sports)
+2026-12-07 17:03:14,393 - INFO - Scraping: Astana - Cinema (https://ticketon.kz/astana/cinema)
+2026-12-07 17:03:18,789 - INFO - Scraping: Astana - Children (https://ticketon.kz/astana/children)
+2026-12-07 17:03:23,133 - INFO - Scraping: Shymkent - Featured (https://ticketon.kz/shymkent)
+2026-12-07 17:03:27,624 - INFO - Scraping: Shymkent - Cinema (https://ticketon.kz/shymkent/cinema)
+2026-12-07 17:03:32,123 - INFO - Scraping: Shymkent - Concerts (https://ticketon.kz/shymkent/concerts)
+2026-12-07 17:03:36,509 - INFO - Scraping: Shymkent - Theatre (https://ticketon.kz/shymkent/theatres)
+2026-12-07 17:03:41,171 - INFO - Scraping: Karaganda - Featured (https://ticketon.kz/karaganda)
+2026-12-07 17:03:46,500 - INFO - Scraping: Karaganda - Concerts (https://ticketon.kz/karaganda/concerts)
+2026-12-07 17:03:50,815 - INFO - Scraping: Karaganda - Theatre (https://ticketon.kz/karaganda/theatres)
+2026-12-07 17:03:55,286 - INFO - Scraping: Aktobe - Featured (https://ticketon.kz/aktobe)
+2026-12-07 17:03:59,572 - INFO - Scraping: Atyrau - Featured (https://ticketon.kz/atyrau)
+2026-12-07 17:04:03,759 - INFO - Scraping: Pavlodar - Featured (https://ticketon.kz/pavlodar)
+2026-12-07 17:04:08,104 - INFO - Scraping: Aktau - Featured (https://ticketon.kz/aktau)
+2026-12-07 17:04:12,448 - INFO - Scraping: Oskemen - Featured (https://ticketon.kz/oskemen)
+2026-12-07 17:04:16,743 - INFO - Scraping completed successfully. Total raw records collected: 1283
+2026-12-07 17:04:16,744 - INFO - Data saved to: data/raw_data.csv
+2026-12-07 17:04:16,744 - INFO - --- Task 2: clean_and_preprocess_events ---
+2026-12-07 17:04:16,744 - INFO - Starting data cleaning and preprocessing...
+2026-12-07 17:04:16,751 - INFO - Loaded 1283 raw records.
+2026-12-07 17:04:16,810 - INFO - Removed 557 duplicate or invalid records.
+2026-12-07 17:04:16,811 - INFO - Cleaning completed successfully. Final dataset size: 726 records.
+2026-12-07 17:04:16,812 - INFO - Cleaned data saved to: data/cleaned_data.csv
+2026-12-07 17:04:16,813 - INFO - --- Task 3: load_events_to_sqlite ---
+2026-12-07 17:04:16,813 - INFO - Starting data loading process into SQLite3...
+2026-12-07 17:04:16,819 - INFO - Database table schema 'events' verified/created successfully.
+2026-12-07 17:04:16,859 - INFO - Successfully loaded 726 records into SQLite database: data/output.db
+2026-12-07 17:04:16,860 - INFO - Generating summary charts for the project report...
+2026-12-07 17:04:18,134 - INFO - Charts saved successfully in data/charts/ directory.
+2026-12-07 17:04:18,134 - INFO - === PIPELINE EXECUTION COMPLETED SUCCESSFULLY ===

@@ -29,7 +29,7 @@ with DAG(
     dag_id='ticketon_data_pipeline',
     default_args=default_args,
     description='End-to-end ETL pipeline for Ticketon.kz events',
-    schedule_interval=timedelta(days=1),
+    schedule=timedelta(days=1),
     catchup=False,
     tags=['ticketon', 'etl', 'final_project']
 ) as dag:
